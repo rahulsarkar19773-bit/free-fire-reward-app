@@ -1,7 +1,7 @@
 
 import React from 'react';
-import { AppState, View } from '../types';
-import AdBanner from './AdBanner';
+import { AppState, View } from '../types.ts';
+import AdBanner from './AdBanner.tsx';
 
 interface ProfilePageProps {
   state: AppState;
@@ -13,7 +13,6 @@ interface ProfilePageProps {
 const ProfilePage: React.FC<ProfilePageProps> = ({ state, onReset, onNavigate, onToggleSound }) => {
   return (
     <div className="p-4 space-y-6 pb-20 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      {/* Header Profile Section */}
       <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center space-y-4 shadow-2xl relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
         
@@ -43,7 +42,6 @@ const ProfilePage: React.FC<ProfilePageProps> = ({ state, onReset, onNavigate, o
         </div>
       </div>
 
-      {/* Balance Bar */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex items-center justify-between shadow-lg">
         <div className="text-left">
           <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-1">Total Diamonds</p>
@@ -60,14 +58,12 @@ const ProfilePage: React.FC<ProfilePageProps> = ({ state, onReset, onNavigate, o
         </button>
       </div>
 
-      {/* Settings Sections */}
       <div className="space-y-4">
         <div className="flex items-center justify-between px-2">
            <h4 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em]">Game Settings</h4>
         </div>
         
         <div className="space-y-2">
-          {/* Enhanced Sound Toggle */}
           <div className="w-full bg-slate-900/60 border border-slate-800/50 p-4 rounded-2xl flex items-center space-x-4 transition-all hover:bg-slate-900">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${state.soundEnabled ? 'bg-blue-500/20 text-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.3)]' : 'bg-slate-800 text-slate-600'}`}>
               <i className={`fa-solid ${state.soundEnabled ? 'fa-volume-high' : 'fa-volume-xmark'} text-lg`}></i>

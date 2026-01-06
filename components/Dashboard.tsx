@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
-import { AppState, View, Task } from '../types';
-import AdBanner from './AdBanner';
-import DailyCalendar from './DailyCalendar';
+import { AppState, View, Task } from '../types.ts';
+import AdBanner from './AdBanner.tsx';
+import DailyCalendar from './DailyCalendar.tsx';
 
 interface DashboardProps {
   state: AppState;
@@ -114,10 +114,8 @@ const Dashboard: React.FC<DashboardProps> = ({ state, onViewChange, onWatchAd, o
 
   return (
     <div className="p-4 space-y-6 relative">
-      {/* Inline Ad Overlay with Iframe */}
       {isWatchingAd && (
         <div className="fixed inset-0 z-[60] bg-black flex flex-col animate-in fade-in duration-300">
-           {/* AD HEADER */}
            <div className="absolute top-0 left-0 right-0 p-4 flex justify-between items-center z-[70] bg-gradient-to-b from-black/80 to-transparent">
               <div className="flex items-center space-x-3">
                  <div className="bg-[#fbbf24] text-black text-[10px] font-black px-1.5 py-0.5 rounded shadow-[0_0_10px_rgba(251,191,36,0.3)]">AD</div>
@@ -139,7 +137,6 @@ const Dashboard: React.FC<DashboardProps> = ({ state, onViewChange, onWatchAd, o
               )}
            </div>
 
-           {/* IFRAME CONTENT */}
            <div className="flex-1 w-full bg-slate-900">
               <iframe 
                 src={adUrl} 
@@ -149,7 +146,6 @@ const Dashboard: React.FC<DashboardProps> = ({ state, onViewChange, onWatchAd, o
               />
            </div>
 
-           {/* Reward Progress Footer */}
            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-full max-w-xs px-6">
               <div className="bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex items-center justify-center space-x-3">
                  <div className={`w-2 h-2 rounded-full animate-ping ${canCloseAd ? 'bg-green-500' : 'bg-blue-500'}`}></div>
@@ -161,7 +157,6 @@ const Dashboard: React.FC<DashboardProps> = ({ state, onViewChange, onWatchAd, o
         </div>
       )}
 
-      {/* Hero Banner */}
       <div className="relative rounded-3xl overflow-hidden h-44 group cursor-pointer shadow-2xl shadow-blue-900/30 border border-slate-800">
         <img 
           src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800" 
@@ -184,7 +179,6 @@ const Dashboard: React.FC<DashboardProps> = ({ state, onViewChange, onWatchAd, o
       <DailyCalendar state={state} onCheckIn={onDailyCheckIn} />
 
       <div className="space-y-3">
-        {/* Enhanced Watch Ad Button with Strict 24h Cooldown Progress */}
         <div 
            onClick={!isCooldown ? handleStartInlineAd : undefined}
            className={`relative overflow-hidden p-6 rounded-2xl text-center shadow-lg border border-white/10 transition-all duration-700 ${
@@ -193,7 +187,6 @@ const Dashboard: React.FC<DashboardProps> = ({ state, onViewChange, onWatchAd, o
              : 'bg-gradient-to-r from-blue-700 via-blue-500 to-cyan-500 border-b-4 border-b-blue-800 cursor-pointer active:scale-[0.97] animate-subtle-pulse shadow-[0_0_20px_rgba(59,130,246,0.3)]'
            }`}
         >
-          {/* Progress Bar Background */}
           {isCooldown && (
             <div className="absolute bottom-0 left-0 h-1.5 w-full bg-slate-950/50">
               <div 
@@ -279,24 +272,6 @@ const Dashboard: React.FC<DashboardProps> = ({ state, onViewChange, onWatchAd, o
       </div>
 
       <AdBanner />
-
-      <style>{`
-        @keyframes subtle-pulse {
-          0%, 100% { transform: scale(1); box-shadow: 0 0 20px 0px rgba(59, 130, 246, 0.3); }
-          50% { transform: scale(1.005); box-shadow: 0 0 30px 8px rgba(59, 130, 246, 0.45); }
-        }
-        @keyframes shimmer-smooth {
-          0% { transform: translateX(-200%) skewX(-20deg); }
-          100% { transform: translateX(200%) skewX(-20deg); }
-        }
-        @keyframes ping-slow {
-          0% { transform: scale(1); opacity: 0.8; }
-          100% { transform: scale(2.2); opacity: 0; }
-        }
-        .animate-subtle-pulse { animation: subtle-pulse 3s infinite ease-in-out; }
-        .animate-shimmer-smooth { animation: shimmer-smooth 4s infinite linear; }
-        .animate-ping-slow { animation: ping-slow 2s infinite cubic-bezier(0, 0, 0.2, 1); }
-      `}</style>
     </div>
   );
 };

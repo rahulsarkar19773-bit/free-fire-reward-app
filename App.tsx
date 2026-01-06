@@ -1,21 +1,21 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, UserProfile, AppState, Transaction } from './types';
-import LoadingScreen from './components/LoadingScreen';
-import LoginPage from './components/LoginPage';
-import Dashboard from './components/Dashboard';
-import RedeemPage from './components/RedeemPage';
-import ProfilePage from './components/ProfilePage';
-import HistoryPage from './components/HistoryPage';
-import SupportPage from './components/SupportPage';
-import SpinWheel from './components/SpinWheel';
-import ScratchCard from './components/ScratchCard';
-import FlipCard from './components/FlipCard';
-import QuizGame from './components/QuizGame';
-import Navbar from './components/Navbar';
-import BottomNav from './components/BottomNav';
-import AdInterstitial from './components/AdInterstitial';
-import CoinAnimation from './components/CoinAnimation';
+import { View, UserProfile, AppState, Transaction } from './types.ts';
+import LoadingScreen from './components/LoadingScreen.tsx';
+import LoginPage from './components/LoginPage.tsx';
+import Dashboard from './components/Dashboard.tsx';
+import RedeemPage from './components/RedeemPage.tsx';
+import ProfilePage from './components/ProfilePage.tsx';
+import HistoryPage from './components/HistoryPage.tsx';
+import SupportPage from './components/SupportPage.tsx';
+import SpinWheel from './components/SpinWheel.tsx';
+import ScratchCard from './components/ScratchCard.tsx';
+import FlipCard from './components/FlipCard.tsx';
+import QuizGame from './components/QuizGame.tsx';
+import Navbar from './components/Navbar.tsx';
+import BottomNav from './components/BottomNav.tsx';
+import AdInterstitial from './components/AdInterstitial.tsx';
+import CoinAnimation from './components/CoinAnimation.tsx';
 
 const SOUNDS = {
   CLICK: 'https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3',
@@ -245,7 +245,6 @@ const App: React.FC = () => {
 
   return (
     <div className="w-full min-h-screen flex justify-center items-start md:items-center bg-transparent">
-      {/* Device Wrapper for Desktop, Fluid for Mobile */}
       <div className="w-full max-w-[480px] h-screen md:h-[92vh] md:max-h-[900px] flex flex-col relative bg-slate-950 md:shadow-[0_0_80px_rgba(0,0,0,0.8)] md:border-[6px] md:border-slate-800 md:rounded-[3rem] overflow-hidden">
         
         {showNav && (

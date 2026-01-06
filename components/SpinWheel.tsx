@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
-import { AppState } from '../types';
-import AdBanner from './AdBanner';
+import { AppState } from '../types.ts';
+import AdBanner from './AdBanner.tsx';
 
 interface SpinWheelProps {
   state: AppState;
@@ -47,7 +47,6 @@ const SpinWheel: React.FC<SpinWheelProps> = ({ state, setState, onBack, onAddCoi
     setShowResult(false);
     setIsWinnerPulse(false);
     
-    // Play spin sound (mechanical clutter)
     playSound('https://assets.mixkit.co/active_storage/sfx/125/125-preview.mp3');
 
     const extraDegree = Math.floor(Math.random() * 360);
@@ -69,9 +68,9 @@ const SpinWheel: React.FC<SpinWheelProps> = ({ state, setState, onBack, onAddCoi
       });
       
       if (result.val > 0) {
-        playSound('https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3'); // Win
+        playSound('https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3');
       } else {
-        playSound('https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3'); // Lose
+        playSound('https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3');
       }
 
       setTimeout(() => {
@@ -236,31 +235,6 @@ const SpinWheel: React.FC<SpinWheelProps> = ({ state, setState, onBack, onAddCoi
           </div>
         </div>
       )}
-
-      <style>{`
-        @keyframes tick {
-          0%, 100% { transform: translateX(-50%) rotate(0deg); }
-          50% { transform: translateX(-50%) rotate(-12deg); }
-        }
-        .animate-tick {
-          animation: tick 0.08s linear infinite;
-        }
-        @keyframes wheel-stop {
-          0% { transform: rotate(var(--tw-rotate)) scale(1); }
-          50% { transform: rotate(var(--tw-rotate)) scale(1.08); filter: brightness(1.2); }
-          100% { transform: rotate(var(--tw-rotate)) scale(1); }
-        }
-        .animate-wheel-stop {
-          animation: wheel-stop 0.6s ease-out;
-        }
-        @keyframes twinkle {
-          0%, 100% { opacity: 0.2; transform: scale(1); }
-          50% { opacity: 0.8; transform: scale(1.5); }
-        }
-        .animate-twinkle {
-          animation: twinkle 3s ease-in-out infinite;
-        }
-      `}</style>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
-import { AppState } from '../types';
-import AdBanner from './AdBanner';
+import { AppState } from '../types.ts';
+import AdBanner from './AdBanner.tsx';
 
 interface ScratchCardProps {
   state: AppState;
